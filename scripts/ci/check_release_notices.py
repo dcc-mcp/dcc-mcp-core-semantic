@@ -9,7 +9,7 @@ import sys
 import zipfile
 
 REQUIRED_FILES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_LICENSES.txt")
-MATURIN_WHEEL_FILES = ("THIRD_PARTY_NOTICES.txt", "THIRD_PARTY_LICENSES.txt")
+WHEEL_NOTICE_FILES = REQUIRED_FILES
 
 
 def _expected_files(root: Path) -> dict[str, bytes]:
@@ -38,7 +38,7 @@ def validate_wheel_notices(path: Path, expected: dict[str, bytes]) -> list[str]:
     except (OSError, zipfile.BadZipFile, ValueError) as exc:
         return [f"{path.name}: cannot inspect wheel: {exc}"]
 
-    for required_name in MATURIN_WHEEL_FILES:
+    for required_name in WHEEL_NOTICE_FILES:
         matches = [name for name in members if _member_basename(name).lower() == required_name.lower()]
         if not matches:
             errors.append(f"{path.name}: missing {required_name}")

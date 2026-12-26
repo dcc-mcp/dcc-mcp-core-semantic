@@ -2,7 +2,7 @@
 # Pinned to v2 schema (cargo-deny 0.14+).
 
 [graph]
-all-features = false
+all-features = true
 no-default-features = false
 exclude-dev = true
 

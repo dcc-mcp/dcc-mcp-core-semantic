@@ -44,7 +44,7 @@ build-wheel: licenses stage-notices
 
 # Build Linux manylinux_2_28 wheels via Docker (mode: abi3 or py37).
 build-linux mode="abi3": licenses stage-notices
-    scripts/release/build_manylinux_semantic_wheel.sh {{mode}}
+    bash scripts/release/build_manylinux_semantic_wheel.sh {{mode}}
 
 # Validate built wheels and emit SHA-256 + provenance receipt JSON.
 receipt wheel_dir="pkg/dcc-mcp-core-semantic/wheels" output="dist/preview-receipt.json":

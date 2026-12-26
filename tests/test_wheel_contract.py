@@ -76,3 +76,14 @@ def test_rejects_missing_requires_python_37(tmp_path: Path) -> None:
     )
     errors = validate_wheel(wheel, "semantic_abi3", "windows-x86_64", load_contract(REPO_ROOT))
     assert any("Requires-Python" in err for err in errors)
+
+
+def test_rejects_nested_spoofed_extension_path(tmp_path: Path) -> None:
+    wheel = tmp_path / "dcc_mcp_core_semantic-0.22.7-cp38-abi3-manylinux_2_28_x86_64.whl"
+    _build_synthetic_wheel(
+        wheel,
+        tag="cp38-abi3-manylinux_2_28_x86_64",
+        ext_name="unexpected/dcc_mcp_core_semantic/_native.abi3.so",
+    )
+    errors = validate_wheel(wheel, "semantic_abi3", "linux-x86_64", load_contract(REPO_ROOT))
+    assert any("presence is False" in err for err in errors)

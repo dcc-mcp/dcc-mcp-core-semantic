@@ -45,7 +45,9 @@ def _expanded_filename_tags(path: Path) -> set[str]:
 def _contains_extension(names: list[str], module_path: str | None) -> bool:
     if not module_path:
         return False
-    extension = re.compile(rf"(?:^|/){re.escape(module_path)}(?:\.[^/]+)?\.(?:pyd|so)$")
+    extension = re.compile(
+        rf"^(?:[^/]+\.data/(?:purelib|platlib)/)?{re.escape(module_path)}(?:\.[^/]+)?\.(?:pyd|so)$"
+    )
     return any(extension.search(name) for name in names)
 
 

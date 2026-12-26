@@ -23,6 +23,8 @@ target/
 /pkg/dcc-mcp-core-semantic/NOTICE
 /pkg/dcc-mcp-core-semantic/THIRD_PARTY_NOTICES.txt
 /pkg/dcc-mcp-core-semantic/THIRD_PARTY_LICENSES.txt
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/LICENSE
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/NOTICE
 /pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/THIRD_PARTY_NOTICES.txt
 /pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/THIRD_PARTY_LICENSES.txt
 THIRD_PARTY_LICENSES.txt

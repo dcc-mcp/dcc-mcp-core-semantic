@@ -59,11 +59,11 @@ vx just build-wheel
 vx just receipt
 ```
 
-Linux `manylinux_2_28` wheels (Docker required):
+Linux `manylinux_2_28` wheels (Docker required; includes license generation and notice staging):
 
 ```bash
-scripts/release/build_manylinux_semantic_wheel.sh abi3
-scripts/release/build_manylinux_semantic_wheel.sh py37
+vx just build-linux abi3
+vx just build-linux py37
 ```
 
 ## License
