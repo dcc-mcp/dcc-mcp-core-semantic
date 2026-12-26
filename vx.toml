@@ -1,0 +1,6 @@
+[tools]
+just = "latest"
+maturin = "1.15"
+python = "3.12"
+rust = "1.95"
+uv = "latest"

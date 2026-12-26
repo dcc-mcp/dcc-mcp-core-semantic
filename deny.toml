@@ -1,0 +1,75 @@
+# cargo-deny configuration for dcc-mcp-core-semantic.
+# Pinned to v2 schema (cargo-deny 0.14+).
+
+[graph]
+all-features = true
+no-default-features = false
+exclude-dev = true
+
+[advisories]
+version = 2
+yanked = "warn"
+unmaintained = "workspace"
+ignore = [
+    # pyo3 0.28.3: PyList/PyTuple Iterator::nth arithmetic overflow (fixed in 0.29.0).
+    # dcc-mcp-semantic does not iterate PyList/PyTuple via nth() and retains pyo3
+    # 0.28 for Python 3.7 cp37-cp37m wheel compatibility.
+    "RUSTSEC-2026-0176",
+    # pyo3 0.28.3: PyCFunction::new_closure lacks a Sync bound (fixed in 0.29.0).
+    # dcc-mcp-semantic does not call PyCFunction::new_closure and retains pyo3
+    # 0.28 for Python 3.7 cp37-cp37m wheel compatibility.
+    "RUSTSEC-2026-0177",
+]
+
+[licenses]
+version = 2
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    # Used by webpki-root-certs (rustls TLS root CA bundle).
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "NCSA",
+    "OpenSSL",
+    "Unicode-3.0",
+    "Unicode-DFS-2016",
+    "Zlib",
+]
+confidence-threshold = 0.8
+
+[licenses.private]
+ignore = true
+
+[[licenses.exceptions]]
+# ring mixes ISC, OpenSSL, and MIT; accepted for the pure-Rust rustls TLS path.
+allow = ["ISC", "MIT", "OpenSSL"]
+name = "ring"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "warn"
+allow-wildcard-paths = true
+
+# Forbid native-tls / openssl-sys regressions: Linux wheels rely on pure-Rust
+# rustls transports so manylinux2014/2_28 images never need OpenSSL headers.
+deny = [
+    { name = "native-tls", reason = "use rustls — see crates/dcc-mcp-semantic/Cargo.toml fastembed feature pinning" },
+    { name = "openssl-sys", reason = "use rustls — manylinux2014 ships OpenSSL 1.0.2 which openssl-sys >= 0.9.100 rejects" },
+]
+
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

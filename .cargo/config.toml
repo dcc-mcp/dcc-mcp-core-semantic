@@ -1,0 +1,12 @@
+# Fast iteration profile overrides for local dev and CI tests.
+# Release wheel builds use [profile.release] in the root Cargo.toml.
+
+[profile.test]
+codegen-units = 16
+debug = 1
+
+[profile.dev]
+debug = 1
+opt-level = 1
+codegen-units = 16
+split-debuginfo = "packed"

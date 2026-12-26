@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+*.py[cod]
+__pycache__/
+*.so
+*.dll
+*.dylib
+*.pyd
+*.pdb
+*.exp
+*.lib
+
+# Rust / Cargo
+/target/
+/target-manylinux-semantic/
+target/
+**/*.rs.bk
+
+# Wheel / dist / generated notice outputs
+/dist/
+/build/
+/pkg/dcc-mcp-core-semantic/wheels/
+/pkg/dcc-mcp-core-semantic/LICENSE
+/pkg/dcc-mcp-core-semantic/NOTICE
+/pkg/dcc-mcp-core-semantic/THIRD_PARTY_NOTICES.txt
+/pkg/dcc-mcp-core-semantic/THIRD_PARTY_LICENSES.txt
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/LICENSE
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/NOTICE
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/THIRD_PARTY_NOTICES.txt
+/pkg/dcc-mcp-core-semantic/python/dcc_mcp_core_semantic/THIRD_PARTY_LICENSES.txt
+THIRD_PARTY_LICENSES.txt
+
+# Virtual environments & caches
+/.venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*~

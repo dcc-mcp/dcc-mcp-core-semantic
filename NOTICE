@@ -1,0 +1,17 @@
+dcc-mcp-core-semantic
+
+Copyright (c) 2024-2026 Hal Long (upstream dcc-mcp-core)
+Copyright (c) 2026 DCC-MCP
+
+This repository is extracted from https://github.com/dcc-mcp/dcc-mcp-core
+(commit a84ea09a6ed7f01ba38499345ad9a7cf1ba829f0) and is distributed under
+the MIT License in LICENSE.
+
+Third-party Rust dependencies (including fastembed-rs, ort-sys wrapper crate
+metadata, and pure-Rust rustls TLS components) are enumerated with their SPDX
+license expressions and full license texts in THIRD_PARTY_LICENSES.txt generated
+by scripts/release/generate_third_party_licenses.py at build time.
+
+Prebuilt ONNX Runtime binaries downloaded by ort-sys at build time are governed
+by Microsoft's upstream ONNX Runtime MIT license and third-party notices; full
+binary notice bundle verification is tracked as a pre-cutover release gate.

@@ -1,0 +1,23 @@
+name: Release Please
+
+# Stage 1 guardrail: PR-only mode (`skip-github-release: true`).
+# Tags, GitHub Releases, and PyPI Trusted Publisher uploads remain disabled
+# until cross-repo compatibility testing and cutover approval complete.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+          skip-github-release: true
