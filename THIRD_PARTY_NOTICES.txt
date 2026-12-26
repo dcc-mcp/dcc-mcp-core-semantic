@@ -1,0 +1,10 @@
+Third-party component notice
+
+This release of dcc-mcp-core-semantic contains third-party Rust components
+(including fastembed-rs, ONNX Runtime binaries via ort-sys, tokenizers, and
+pure-Rust rustls TLS libraries). Their package names, versions, SPDX license
+expressions, and upstream source references are recorded in the generated
+THIRD_PARTY_LICENSES.txt bundle.
+
+Release and preview build workflows validate that this notice and the
+generated THIRD_PARTY_LICENSES.txt bundle are present in every built wheel.
