@@ -76,7 +76,7 @@ jobs:
         if: matrix.target == 'macos-abi3'
         working-directory: pkg/dcc-mcp-core-semantic
         run: |
-          maturin build --release \
+          maturin build --release --locked \
             --target aarch64-apple-darwin \
             --features python-bindings,ext-module,abi3-py38 \
             --out wheels
@@ -86,7 +86,7 @@ jobs:
         shell: bash
         working-directory: pkg/dcc-mcp-core-semantic
         run: |
-          maturin build --release \
+          maturin build --release --locked \
             --target x86_64-pc-windows-msvc \
             --features python-bindings,ext-module,abi3-py38 \
             --out wheels
@@ -98,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${PYTHON37_EXE:-}" && test -f "$PYTHON37_EXE"
-          maturin build --release \
+          maturin build --release --locked \
             --target x86_64-pc-windows-msvc \
             --features python-bindings,ext-module \
             -i "$PYTHON37_EXE" \
@@ -112,6 +112,10 @@ jobs:
             --platform "${{ matrix.platform }}" \
             pkg/dcc-mcp-core-semantic/wheels/*.whl
           python scripts/ci/check_release_notices.py . pkg/dcc-mcp-core-semantic/wheels/*.whl
+
+      - name: Test installed wheel with current and previous Core
+        shell: bash
+        run: bash scripts/ci/smoke_consumer.sh "${{ matrix.target }}"
 
       - name: Upload preview wheel
         uses: actions/upload-artifact@v4

@@ -59,12 +59,31 @@ vx just build-wheel
 vx just receipt
 ```
 
-Linux `manylinux_2_28` wheels (Docker required; includes license generation and notice staging):
+Linux wheels target manylinux_2_28. The build verifies the SHA-256 of the
+upstream ONNX Runtime 1.24.4 CPU archive, then bundles its shared library
+and redistribution notices in the wheel. The static archive previously
+required newer glibc and C++ symbols even when the wheel tag check passed.
+Recheck both Python ABIs on a clean runtime when updating the archive.
+
+Linux builds require Docker and include license generation and notice staging.
 
 ```bash
 vx just build-linux abi3
 vx just build-linux py37
 ```
+
+## Consumer verification
+
+Each preview builds with the committed Cargo lockfile. Before uploading the
+wheel, CI installs it alongside the native Core 0.22.6 and 0.22.7 wheels in
+turn. This tests the actual Core loader, native exports, unknown-model
+fallback, missing dependencies and fatal model errors. Core is a test-only
+consumer. No runtime dependency on Core is added.
+
+To repeat with an installed pair, run `python -I tests/test_core_compat.py`.
+Set `DCC_MCP_EMBED_MODEL_DIR` to a pre-staged default model cache to also
+exercise native inference, normalization and repeatability. The default
+CI job does not download model weights.
 
 ## License
 
