@@ -38,6 +38,18 @@ def validate_wheel_notices(path: Path, expected: dict[str, bytes]) -> list[str]:
     except (OSError, zipfile.BadZipFile, ValueError) as exc:
         return [f"{path.name}: cannot inspect wheel: {exc}"]
 
+    if "-manylinux" in path.name:
+        runtimes = [
+            name
+            for name in members
+            if name.startswith("dcc_mcp_core_semantic.libs/libonnxruntime-") and name.endswith(".so.1")
+        ]
+        if len(runtimes) != 1 or not members[runtimes[0]]:
+            errors.append(f"{path.name}: expected one bundled ONNX Runtime shared library")
+        for notice in ("ONNXRUNTIME-LICENSE.txt", "ONNXRUNTIME-NOTICES.txt"):
+            if not members.get(f"dcc_mcp_core_semantic/{notice}", b"").strip():
+                errors.append(f"{path.name}: missing {notice}")
+
     for required_name in WHEEL_NOTICE_FILES:
         matches = [name for name in members if _member_basename(name).lower() == required_name.lower()]
         if not matches:

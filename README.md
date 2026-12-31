@@ -59,7 +59,13 @@ vx just build-wheel
 vx just receipt
 ```
 
-Linux `manylinux_2_28` wheels (Docker required; includes license generation and notice staging):
+Linux wheels target manylinux_2_28. The build verifies the SHA-256 of the
+upstream ONNX Runtime 1.24.4 CPU archive, then bundles its shared library
+and redistribution notices in the wheel. The static archive previously
+required newer glibc and C++ symbols even when the wheel tag check passed.
+Recheck both Python ABIs on a clean runtime when updating the archive.
+
+Linux builds require Docker and include license generation and notice staging.
 
 ```bash
 vx just build-linux abi3

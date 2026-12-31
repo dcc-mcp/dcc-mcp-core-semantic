@@ -10,6 +10,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts" / "ci"))
 
 from check_python_wheel import validate_wheel
+from check_release_notices import REQUIRED_FILES, validate_wheel_notices
 from python_support_contract import load_contract
 
 
@@ -87,3 +88,19 @@ def test_rejects_nested_spoofed_extension_path(tmp_path: Path) -> None:
     )
     errors = validate_wheel(wheel, "semantic_abi3", "linux-x86_64", load_contract(REPO_ROOT))
     assert any("presence is False" in err for err in errors)
+
+
+def test_linux_requires_private_onnx_runtime_and_redistribution_notices(tmp_path: Path) -> None:
+    wheel = tmp_path / "dcc_mcp_core_semantic-0.22.7-cp37-cp37m-manylinux_2_28_x86_64.whl"
+    notices = {name: b"notice" for name in REQUIRED_FILES}
+    with zipfile.ZipFile(wheel, "w") as archive:
+        for name, data in notices.items():
+            archive.writestr(f"dcc_mcp_core_semantic/{name}", data)
+    errors = validate_wheel_notices(wheel, notices)
+    assert len(errors) == 3
+    assert any("ONNX Runtime shared library" in error for error in errors)
+    with zipfile.ZipFile(wheel, "a") as archive:
+        archive.writestr("dcc_mcp_core_semantic.libs/libonnxruntime-12345678.so.1", b"runtime")
+        archive.writestr("dcc_mcp_core_semantic/ONNXRUNTIME-LICENSE.txt", b"license")
+        archive.writestr("dcc_mcp_core_semantic/ONNXRUNTIME-NOTICES.txt", b"attributions")
+    assert validate_wheel_notices(wheel, notices) == []
