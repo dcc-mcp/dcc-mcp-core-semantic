@@ -84,7 +84,9 @@ class InstalledWheelTests(unittest.TestCase):
         self.assertTrue(all(math.isfinite(v) for v in a))
         self.assertNotEqual(a, b)
         self.assertEqual(list(blank), [0.0] * 384)
-        for left, right in zip(a, model.embed("freeze transforms")):
+        repeated = model.embed("freeze transforms")
+        self.assertEqual(len(repeated), len(a))
+        for left, right in zip(a, repeated):
             self.assertAlmostEqual(left, right, places=5)
 
 
