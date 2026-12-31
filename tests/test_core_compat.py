@@ -80,6 +80,7 @@ class InstalledWheelTests(unittest.TestCase):
         self.assertEqual(model.dim, 384)
         a, b, blank = model.embed_batch(["freeze transforms", "bake lighting", ""])
         self.assertEqual(len(a), 384)
+        self.assertEqual(len(b), 384)
         self.assertAlmostEqual(sum(v * v for v in a), 1.0)
         self.assertTrue(all(math.isfinite(v) for v in a))
         self.assertNotEqual(a, b)
