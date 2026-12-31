@@ -46,6 +46,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install pytest
+          python -m pip install --only-binary=:all: --no-deps dcc-mcp-core==0.22.7
 
       - name: Verify zero dcc-mcp-* or openssl-sys crate dependencies
         run: |
@@ -64,13 +65,13 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Clippy (default features)
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
 
       - name: Clippy (python-bindings)
-        run: cargo clippy --workspace --features python-bindings --all-targets -- -D warnings
+        run: cargo clippy --locked --workspace --features python-bindings --all-targets -- -D warnings
 
       - name: Rust unit tests (fastembed-backend)
-        run: cargo test --workspace --features fastembed-backend --lib
+        run: cargo test --locked --workspace --features fastembed-backend --lib
 
       - name: Python 3.7 syntax check
         run: python scripts/check_py37_syntax.py
@@ -165,7 +166,7 @@ jobs:
         shell: bash
         working-directory: pkg/dcc-mcp-core-semantic
         run: |
-          maturin build --release \
+          maturin build --release --locked \
             --target x86_64-pc-windows-msvc \
             --features python-bindings,ext-module,abi3-py38 \
             --out wheels
@@ -177,7 +178,7 @@ jobs:
         run: |
           set -euo pipefail
           test -n "${PYTHON37_EXE:-}" && test -f "$PYTHON37_EXE"
-          maturin build --release \
+          maturin build --release --locked \
             --target x86_64-pc-windows-msvc \
             --features python-bindings,ext-module \
             -i "$PYTHON37_EXE" \
@@ -195,35 +196,9 @@ jobs:
         shell: bash
         run: python scripts/ci/check_release_notices.py . pkg/dcc-mcp-core-semantic/wheels/*.whl
 
-      - name: Smoke import installed wheel
-        if: "matrix.target == 'linux-abi3' || matrix.target == 'windows-abi3' || matrix.target == 'windows-py37'"
+      - name: Test installed wheel with current and previous Core
         shell: bash
-        run: |
-          set -euo pipefail
-          if [ "${{ matrix.target }}" = "windows-py37" ]; then
-            test -n "${PYTHON37_EXE:-}" && test -f "$PYTHON37_EXE"
-            smoke_py="$PYTHON37_EXE"
-          else
-            smoke_py="python"
-          fi
-          "$smoke_py" -m pip install --force-reinstall --no-deps pkg/dcc-mcp-core-semantic/wheels/*.whl
-          "$smoke_py" - <<'PY'
-          import sys
-          import dcc_mcp_core_semantic as sem
-          from dcc_mcp_core_semantic import _native
-          assert sem.NativeEmbedder is sem.OnnxEmbedder
-          assert sem.NativeEmbedder is _native.NativeEmbedder
-          assert _native.DEFAULT_MODEL == "BAAI/bge-small-en-v1.5"
-          assert _native.DEFAULT_MODEL in _native.SUPPORTED_MODELS
-          try:
-              sem.NativeEmbedder(model_name="does-not-exist/model")
-          except RuntimeError as exc:
-              assert "unknown embedding model" in str(exc)
-          else:
-              raise AssertionError("expected RuntimeError for unknown model")
-          print("wheel smoke OK: python={}, version={}, models={}".format(
-              sys.version.split()[0], sem.__version__, len(_native.SUPPORTED_MODELS)))
-          PY
+        run: bash scripts/ci/smoke_consumer.sh "${{ matrix.target }}"
 
       - name: Generate SHA-256 and provenance receipt
         shell: bash
@@ -281,7 +256,7 @@ jobs:
       - name: Build wheel (macOS aarch64 abi3)
         working-directory: pkg/dcc-mcp-core-semantic
         run: |
-          maturin build --release \
+          maturin build --release --locked \
             --target aarch64-apple-darwin \
             --features python-bindings,ext-module,abi3-py38 \
             --out wheels
@@ -293,6 +268,9 @@ jobs:
             --platform macos-native \
             pkg/dcc-mcp-core-semantic/wheels/*.whl
           python scripts/ci/check_release_notices.py . pkg/dcc-mcp-core-semantic/wheels/*.whl
+
+      - name: Test installed wheel with current and previous Core
+        run: bash scripts/ci/smoke_consumer.sh macos-abi3
 
       - name: Generate receipt
         run: |

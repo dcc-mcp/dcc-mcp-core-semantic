@@ -66,6 +66,19 @@ vx just build-linux abi3
 vx just build-linux py37
 ```
 
+## Consumer verification
+
+Each preview builds with the committed Cargo lockfile. Before uploading the
+wheel, CI installs it alongside the native Core 0.22.6 and 0.22.7 wheels in
+turn. This tests the actual Core loader, native exports, unknown-model
+fallback, missing dependencies and fatal model errors. Core is a test-only
+consumer. No runtime dependency on Core is added.
+
+To repeat with an installed pair, run `python -I tests/test_core_compat.py`.
+Set `DCC_MCP_EMBED_MODEL_DIR` to a pre-staged default model cache to also
+exercise native inference, normalization and repeatability. The default
+CI job does not download model weights.
+
 ## License
 
 MIT — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

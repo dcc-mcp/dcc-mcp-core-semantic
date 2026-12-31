@@ -47,7 +47,7 @@ docker run --rm \
   -e CARGO_TARGET_DIR=/io/target-manylinux-semantic \
   -w /io/pkg/dcc-mcp-core-semantic \
   "$builder_image" \
-  -c "maturin build --release --manylinux 2_28 --out wheels ${maturin_args_str}"
+  -c "maturin build --release --locked --manylinux 2_28 --out wheels ${maturin_args_str}"
 
 if command -v sudo >/dev/null 2>&1; then
   sudo chown -R "$(id -u):$(id -g)" pkg/dcc-mcp-core-semantic/wheels

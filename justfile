@@ -11,12 +11,12 @@ fmt:
 
 # Run clippy for default and python-bindings features.
 lint:
-    cargo clippy --workspace --all-targets -- -D warnings
-    cargo clippy --workspace --features python-bindings --all-targets -- -D warnings
+    cargo clippy --locked --workspace --all-targets -- -D warnings
+    cargo clippy --locked --workspace --features python-bindings --all-targets -- -D warnings
 
 # Run Rust unit tests (fastembed-backend enabled for registry & error tests).
 test-rust:
-    cargo test --workspace --features fastembed-backend --lib
+    cargo test --locked --workspace --features fastembed-backend --lib
 
 # Run Python unit and contract tests.
 test-python:
@@ -40,7 +40,7 @@ stage-notices:
 
 # Build the abi3 release wheel for the current host platform.
 build-wheel: licenses stage-notices
-    cd pkg/dcc-mcp-core-semantic && maturin build --release --features python-bindings,ext-module,abi3-py38 --out wheels
+    cd pkg/dcc-mcp-core-semantic && maturin build --release --locked --features python-bindings,ext-module,abi3-py38 --out wheels
 
 # Build Linux manylinux_2_28 wheels via Docker (mode: abi3 or py37).
 build-linux mode="abi3": licenses stage-notices
